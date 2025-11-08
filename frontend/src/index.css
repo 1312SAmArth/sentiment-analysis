@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🦇 Batman Theme - Dark, Tactical, and Moody */
+@layer base {
+  :root {
+    --background: 220 15% 8%; /* Near-black / Very dark grey */
+    --foreground: 210 10% 85%; /* Light grey for text */
+
+    /* Card colors */
+    --card: 220 15% 12%; /* Slightly lighter dark surface */
+    --card-foreground: 210 10% 85%;
+    --border: 220 10% 20%; /* Subtle dark border */
+
+    /* Tactical primary tones */
+    --primary: 48 90% 50%; /* Deep Yellow / Amber for utility */
+    --primary-glow: 48 90% 60%;
+    --secondary: 200 60% 50%; /* Deep Tactical Blue-Grey */
+    --secondary-glow: 200 60% 60%;
+    --accent: 215 15% 45%; /* Muted slate grey accent */
+
+    /* Sentiment colors */
+    --positive: 140 50% 60%; /* Green (Hope/Success) */
+    --positive-glow: 140 50% 70%;
+    --negative: 350 70% 60%; /* Crimson Red (Danger/Failure) */
+    --negative-glow: 350 70% 70%;
+    --neutral: 210 10% 55%; /* Muted Dark Grey (Neutrality) */
+    --neutral-glow: 210 10% 65%;
+
+    --muted: 220 10% 15%;
+    --muted-foreground: 215 10% 45%;
+
+    /* Radiant surface - not used heavily in dark theme, keep same as card */
+    --surface: 220 15% 12%;
+  }
+
+  body {
+    @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))] transition-colors duration-500;
+    /* Removed large, bright radial gradients for a darker, flatter look */
+    background-image: radial-gradient(
+      circle at top left,
+      hsl(var(--secondary)/0.15),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      hsl(var(--accent)/0.15),
+      transparent 60%
+    );
+  }
+}
+
+/* 🪞 Card & Glow Effects */
+.glass-card {
+  /* Adjusted for a dark theme: less blur, darker background */
+  @apply bg-[hsl(var(--card)/0.7)] backdrop-blur-md border border-[hsl(var(--border))] shadow-2xl transition-all duration-300;
+}
+
+.glass-card:hover {
+  /* Glow uses the primary accent color (Yellow/Amber) */
+  @apply shadow-[0_0_25px_hsl(var(--primary-glow)/0.4)];
+}
+
+.hover-lift:hover {
+  /* Retain lift effect */
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); /* Stronger shadow for dark mode */
+}
+
+.hover-glow:hover {
+  /* Glow uses the primary accent color (Yellow/Amber) */
+  @apply shadow-[0_0_20px_hsl(var(--primary-glow)/0.5)];
+}
+
+/* ✨ Animated Gradient Accent */
+.animated-gradient {
+  /* Uses the main accent colors */
+  background: linear-gradient(90deg,
+    hsl(var(--primary)),
+    hsl(var(--secondary)),
+    hsl(var(--accent))
+  );
+  background-size: 200% 200%;
+  animation: gradientMove 6s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🌈 Smooth UI elements */
+button, input, textarea {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+button:hover {
+  /* Uses the primary accent color (Yellow/Amber) */
+  @apply hover:shadow-[0_0_15px_hsl(var(--primary-glow)/0.6)];
+}
